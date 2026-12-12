@@ -1507,12 +1507,6 @@ parameters:
 			path: modules/Fahrtenbuch/src/Services/LogbookService.php
 
 		-
-			message: '#^Parameter \#2 \$startedAt of method Modules\\Fahrtenbuch\\src\\Services\\LogbookService\:\:validateEnd\(\) expects Illuminate\\Support\\Carbon, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: modules/Fahrtenbuch/src/Services/LogbookService.php
-
-		-
 			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1
@@ -1611,12 +1605,6 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Modules\\Fahrzeugbuchung\\src\\Models\\Booking\>\:\:map\(\) contains unresolvable type\.$#'
 			identifier: argument.unresolvableType
-			count: 1
-			path: modules/Fahrzeugbuchung/src/Http/Controllers/BookingEventController.php
-
-		-
-			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
-			identifier: nullsafe.neverNull
 			count: 1
 			path: modules/Fahrzeugbuchung/src/Http/Controllers/BookingEventController.php
 
@@ -2007,13 +1995,7 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$t of closure expects Illuminate\\Support\\Carbon, string given\.$#'
 			identifier: argument.type
-			count: 1
-			path: modules/Fahrzeuge/src/Models/Downtime.php
-
-		-
-			message: '#^Parameter \#1 \$t of closure expects Illuminate\\Support\\Carbon, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
+			count: 2
 			path: modules/Fahrzeuge/src/Models/Downtime.php
 
 		-
@@ -2223,12 +2205,6 @@ parameters:
 		-
 			message: '#^Cannot call method toDateString\(\) on string\.$#'
 			identifier: method.nonObject
-			count: 1
-			path: modules/Fuehrerscheine/src/Livewire/MyLicense.php
-
-		-
-			message: '#^Offset ''valid_until'' on string\|null on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
 			count: 1
 			path: modules/Fuehrerscheine/src/Livewire/MyLicense.php
 
@@ -3841,12 +3817,6 @@ parameters:
 			path: modules/Personalverwaltung/src/Services/PersonnelService.php
 
 		-
-			message: '#^Method Modules\\Personalverwaltung\\src\\Services\\PersonnelService\:\:roundBirthdays\(\) should return Illuminate\\Support\\Collection\<int, array\{user\: App\\Models\\User, age\: int, on\: Illuminate\\Support\\Carbon\}\> but returns Illuminate\\Support\\Collection\<int, array\{user\: App\\Models\\User, age\: \(float\|int\<50, max\>\), on\: mixed\}\>\.$#'
-			identifier: return.type
-			count: 1
-			path: modules/Personalverwaltung/src/Services/PersonnelService.php
-
-		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{group\: string, name\: string, detail\: string, date\: Illuminate\\Support\\Carbon\|null\}, Closure\(App\\Models\\User\)\: array\{group\: string, name\: string, detail\: string, date\: Illuminate\\Support\\Carbon\|null\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -4237,12 +4207,6 @@ parameters:
 			path: modules/Verbandbuch/src/Services/VerbandbuchService.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{role\: string, name\: string, data\: string, signed_at\: string\|null\}, Closure\(Modules\\Verbandbuch\\src\\Models\\Signature\)\: array\{role\: string, name\: string, data\: string, signed_at\: string\|null\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: modules/Verbandbuch/src/Services/VerbandbuchService.php
-
-		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:reject\(\) expects bool\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: bool\)\|Illuminate\\Database\\Eloquent\\Model, Closure\(App\\Models\\User\)\: bool given\.$#'
 			identifier: argument.type
 			count: 1
@@ -4613,3 +4577,87 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: modules/Wasserkarte/src/Services/WaterService.php
+
+		-
+			rawMessage: 'Parameter #1 $callback of method Illuminate\Support\Collection<int,array<string, App\Models\User|float|Illuminate\Support\Carbon|int>>::sortBy() expects array<array{string, string}|(callable(array{user: App\Models\User, date: Illuminate\Support\Carbon, age: float|int, days: int}, array{user: App\Models\User, date: Illuminate\Support\Carbon, age: float|int, days: int}): mixed)|(callable(array{user: App\Models\User, date: Illuminate\Support\Carbon, age: float|int, days: int}, int): mixed)|string>|(callable(array{user: App\Models\User, date: Illuminate\Support\Carbon, age: float|int, days: int}, int): mixed)|string, array{array{''days'', ''asc''}, array{Closure(mixed, mixed): int<-1, 1>}} given.'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Birthdays.php
+
+		-
+			rawMessage: 'Parameter #1 $callback of method Illuminate\Support\Collection<int,array<string, array<int<0, max>|string, array<int<0, max>|string, array<string, bool|Illuminate\Support\Carbon|string|null>|bool|Illuminate\Support\Carbon|string|null>|bool|string>|bool|Modules\Atemschutz\src\Models\Wearer|null>>::sortBy() expects array<array{string, string}|(callable(array{wearer: Modules\Atemschutz\src\Models\Wearer, ready: bool, soon: bool, reasons: list<string>, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, csa: array{ready: bool, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, reasons: list<string>, soon: bool}|null}, array{wearer: Modules\Atemschutz\src\Models\Wearer, ready: bool, soon: bool, reasons: list<string>, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, csa: array{ready: bool, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, reasons: list<string>, soon: bool}|null}): mixed)|(callable(array{wearer: Modules\Atemschutz\src\Models\Wearer, ready: bool, soon: bool, reasons: list<string>, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, csa: array{ready: bool, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, reasons: list<string>, soon: bool}|null}, int): mixed)|string>|(callable(array{wearer: Modules\Atemschutz\src\Models\Wearer, ready: bool, soon: bool, reasons: list<string>, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, csa: array{ready: bool, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, reasons: list<string>, soon: bool}|null}, int): mixed)|string, array{array{''ready'', ''desc''}, array{Closure(mixed): mixed, ''asc''}} given.'
+			identifier: argument.type
+			count: 1
+			path: modules/Atemschutz/src/Livewire/Board.php
+
+		-
+			rawMessage: 'Parameter #2 $startedAt of method Modules\Fahrtenbuch\src\Services\LogbookService::validateEnd() expects Illuminate\Support\Carbon, string given.'
+			identifier: argument.type
+			count: 1
+			path: modules/Fahrtenbuch/src/Services/LogbookService.php
+
+		-
+			rawMessage: 'Expression on left side of ?? is not nullable.'
+			identifier: nullCoalesce.expr
+			count: 3
+			path: modules/Fahrzeugbuchung/src/Http/Controllers/BookingEventController.php
+
+		-
+			rawMessage: 'Using nullsafe method call on non-nullable type Modules\Fahrzeugbuchung\src\Models\Vehicle. Use -> instead.'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: modules/Fahrzeugbuchung/src/Http/Controllers/BookingEventController.php
+
+		-
+			rawMessage: 'Using nullsafe property access on non-nullable type Modules\Fahrzeugbuchung\src\Models\Vehicle. Use -> instead.'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: modules/Fahrzeugbuchung/src/Http/Controllers/BookingEventController.php
+
+		-
+			rawMessage: 'Using nullsafe property access on non-nullable type Modules\Fahrzeuge\src\Models\Profile. Use -> instead.'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: modules/Fahrzeuge/FahrzeugeServiceProvider.php
+
+		-
+			rawMessage: 'Using nullsafe method call on non-nullable type Modules\Fahrzeuge\src\Models\Profile. Use -> instead.'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: modules/Fahrzeuge/FahrzeugeServiceProvider.php
+
+		-
+			rawMessage: 'Offset ''valid_until'' on string on left side of ?? does not exist.'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: modules/Fuehrerscheine/src/Livewire/MyLicense.php
+
+		-
+			rawMessage: 'Method Modules\Personalverwaltung\src\Services\PersonnelService::roundBirthdays() should return Illuminate\Support\Collection<int, array{user: App\Models\User, age: int, on: Illuminate\Support\Carbon}> but returns Illuminate\Support\Collection<int, array{user: App\Models\User, age: (float<50.0, max>|int<50, max>), on: mixed}>.'
+			identifier: return.type
+			count: 1
+			path: modules/Personalverwaltung/src/Services/PersonnelService.php
+
+		-
+			rawMessage: 'Parameter #1 $callback of method Illuminate\Database\Eloquent\Collection<int,Illuminate\Database\Eloquent\Model>::map() expects callable(Illuminate\Database\Eloquent\Model, int): array{role: string, name: string, data: string, signed_at: string}, Closure(Modules\Verbandbuch\src\Models\Signature): array{role: string, name: string, data: string, signed_at: string} given.'
+			identifier: argument.type
+			count: 1
+			path: modules/Verbandbuch/src/Services/VerbandbuchService.php
+
+		-
+			rawMessage: 'Using nullsafe method call on non-nullable type Carbon\Carbon. Use -> instead.'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: extensions/Dateien/Filament/DateienAuditPage.php
+
+		-
+			rawMessage: 'Method Extensions\Dateien\Http\Controllers\WopiController::modified() never returns null so it can be removed from the return type.'
+			identifier: return.unusedType
+			count: 1
+			path: extensions/Dateien/Http/Controllers/WopiController.php
+
+		-
+			rawMessage: 'Using nullsafe method call on non-nullable type Carbon\Carbon. Use -> instead.'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: extensions/Dateien/Http/Controllers/WopiController.php
