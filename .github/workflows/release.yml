@@ -76,6 +76,9 @@ jobs:
         with:
           context: .
           load: true
+          pull: true
+          build-args: |
+            SECURITY_UPDATES=${{ github.run_id }}-${{ github.run_attempt }}
           tags: |
             wehrportal:release-scan
             ${{ steps.meta.outputs.tags }}
