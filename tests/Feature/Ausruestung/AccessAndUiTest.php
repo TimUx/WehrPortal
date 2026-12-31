@@ -23,6 +23,7 @@ use Modules\Ausruestung\src\Filament\Resources\LocationResource\Pages\EditLocati
 use Modules\Ausruestung\src\Filament\Resources\LocationResource\RelationManagers\CompartmentsRelationManager;
 use Modules\Ausruestung\src\Filament\Resources\RecallResource\Pages\CreateRecall;
 use Modules\Ausruestung\src\Filament\Resources\RecallResource\Pages\EditRecall;
+use Modules\Ausruestung\src\Filament\Resources\RecallResource\Pages\ListRecalls;
 use Modules\Ausruestung\src\Filament\Resources\RecallResource\RelationManagers\AffectedEquipmentRelationManager;
 use Modules\Ausruestung\src\Livewire\EquipmentDetail;
 use Modules\Ausruestung\src\Livewire\MyLoans;
@@ -259,4 +260,17 @@ test('storage places are scoped to a Standort and cannot move while equipment re
     $helmet->forceFill(['location_id' => null])->save();
     $northStorage->refresh()->forceFill(['ext_location_id' => $south->id])->save();
     expect($northStorage->refresh()->ext_location_id)->toBe($south->id);
+});
+
+it('filters the recalls by open and closed', function () {
+    Filament::setCurrentPanel(Filament::getPanel('admin'));
+    $open = Recall::create(['title' => 'Offener Rückruf', 'manufacturer' => 'Dräger']);
+    $closed = Recall::create(['title' => 'Geschlossener Rückruf', 'manufacturer' => 'Dräger', 'closed_at' => now()]);
+
+    Livewire::actingAs($this->warden)->test(ListRecalls::class)
+        ->assertCanSeeTableRecords([$open])->assertCanNotSeeTableRecords([$closed])
+        ->filterTable('open', false)
+        ->assertCanSeeTableRecords([$closed])->assertCanNotSeeTableRecords([$open])
+        ->filterTable('open', null)
+        ->assertCanSeeTableRecords([$open, $closed]);
 });
