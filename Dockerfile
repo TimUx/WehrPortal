@@ -15,6 +15,9 @@ ENV AUTORUN_ENABLED=true \
 
 # Security fixes of the Alpine packages (e.g. libX11 for gd, nghttp2) that the base image doesn't have yet,
 # then Node.js (LTS) and PHP extensions (intl; gd + exif for avatar resizing)
+# SECURITY_UPDATES: the release build passes a new value each time, otherwise this step comes from the
+# build cache and the image ships the Alpine packages of an earlier build.
+ARG SECURITY_UPDATES=local
 RUN apk upgrade --no-cache && \
     apk add --no-cache 'curl>=8.23.0-r0' 'libcurl>=8.23.0-r0' nodejs npm && \
     install-php-extensions intl gd exif
