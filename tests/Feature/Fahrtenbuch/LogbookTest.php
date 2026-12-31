@@ -167,6 +167,8 @@ test('export and statistics are for the Fahrtenbuchwart', function () {
 });
 
 test('open trips: reminder after hours, start page card, overview and the Fahrzeugverwaltung', function () {
+    // Fixed day: on New Year's Eve the 13 hours below would end in the next year, whose Fahrtenbuch has no trips yet
+    $this->travelTo(Carbon::parse('2026-06-15 08:00', 'Europe/Berlin'));
     $trip = $this->l->start($this->hanna, tripData());
     Livewire::actingAs($this->hanna)->test(Home::class)->assertSee('Du bist mit MTW unterwegs');
 
