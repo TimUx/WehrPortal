@@ -315,7 +315,7 @@ it('holds a consistent snapshot when a concurrent connection commits new items',
     $type = DB::table('kk_item_types')->insertGetId(['name' => 'Jacke']);
     $inserted = false;
     Event::listen(QueryExecuted::class, function (QueryExecuted $query) use ($type, &$inserted) {
-        if (! $inserted && str_contains($query->sql, 'count(*) as aggregate from "kk_items"')) {
+        if (! $inserted && str_contains($query->sql, 'count(*) as "aggregate" from "kk_items"')) {
             $inserted = true;
             DB::table('kk_items')->insert(['item_type_id' => $type, 'code' => 'CONCURRENT', 'ext_location_id' => null]);
         }

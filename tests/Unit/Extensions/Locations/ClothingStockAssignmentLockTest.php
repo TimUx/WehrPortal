@@ -66,7 +66,7 @@ it('prevents concurrent matching-key phantoms child edits and parent changes dur
     $tested = false;
     Event::listen(QueryExecuted::class, function (QueryExecuted $query) use (&$tested, $other, $stock, $type, $size, $group, $issue, $message, $admin, $location) {
         // The first issuance count occurs after all parent/operator locks.
-        if ($tested || ! str_contains($query->sql, 'count(*) as aggregate from "kk_issued_items"')) {
+        if ($tested || ! str_contains($query->sql, 'count(*) as "aggregate" from "kk_issued_items"')) {
             return;
         }
         $tested = true;

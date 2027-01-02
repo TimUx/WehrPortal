@@ -32,11 +32,11 @@ Nach der ersten Veröffentlichung das Package in GitHub auf **Public** stellen, 
 
 | Bereich    | Technologie                                          |
 |------------|------------------------------------------------------|
-| Backend    | PHP ^8.5 (Docker und CI: PHP 8.5), Laravel 12, Livewire 4 |
+| Backend    | PHP ^8.5 (Docker und CI: PHP 8.6), Laravel 13, Livewire 4 |
 | Admin      | Filament 5                                           |
 | Frontend   | Tailwind CSS 4, Alpine.js, FullCalendar 6, Vite      |
 | Datenbank  | PostgreSQL (CI: 18, Docker Compose: 16; mit `btree_gist`) |
-| Tests      | Pest 3                                               |
+| Tests      | Pest 5                                               |
 | Deployment | Docker Compose auf einem VPS, Docker-Image (serversideup/php), GitHub Actions |
 
 ### Installation
@@ -213,7 +213,7 @@ Alle Mails werden sofort verschickt, ein Queue-Worker ist nicht nötig. Der Lara
 Wie WehrPortal gegen Lücken abgesichert wird und wie man eine meldet, steht in [SECURITY.md](../SECURITY.md). Kurz:
 
 - **Updates:** Dependabot schlägt jede Woche Updates aller Abhängigkeiten vor (PHP, JavaScript, Docker-Basis-Image, GitHub-Actions); Sicherheitsupdates sofort. Jede Änderung läuft durch alle Tests, bevor ein Image entsteht.
-- **Prüfungen** (Workflow „WehrPortal CI“): auf Pushes und Pull Requests nach `main` laufen Tests (PostgreSQL 18), `composer audit`, `npm audit`, Larastan (Level 5), Gitleaks sowie eigene Dateien-Prüfschritte. Diese Läufe veröffentlichen keine Images; dafür ist der Release-Workflow zuständig. Kein Workflow löst ein Deployment aus.
+- **Prüfungen** (Workflow „WehrPortal CI“): auf Pushes und Pull Requests nach `main` laufen Tests (PostgreSQL 18), `composer audit`, `npm audit`, Larastan (Level 5), Gitleaks sowie eigene Dateien-Prüfschritte. Der Job „Image Smoke Test“ baut außerdem das Produktions-Image, startet es mit PostgreSQL und Redis, meldet sich an und ruft jede Seite ohne Parameter auf (lokal: `docker/smoke-test.sh`). Diese Läufe veröffentlichen keine Images; dafür ist der Release-Workflow zuständig. Kein Workflow löst ein Deployment aus.
 - **Wöchentlich** (Workflow „WehrPortal Security“): Composer- und npm-Abhängigkeitsaudits sowie ein Scan des veröffentlichten `ghcr.io/timux/wehrportal:latest` auf kritische und hohe Schwachstellen. Vor dem ersten Image kann dieser Scan noch nicht erfolgreich sein. Funde stehen im Security-Tab des Repositorys.
 - **Releases:** Versions-Tags und veröffentlichte GitHub Releases durchlaufen dieselben CI-Prüfungen. Erst danach wird das Image gebaut, mit Trivy auf kritische Schwachstellen mit verfügbarer Korrektur geprüft und nach GHCR übertragen. Es gibt keinen produktiven Deployment-Webhook. Wöchentliche Dependency-/Image-Scans entdecken später bekannt gewordene Lücken; Screenshots bleiben manuell ausführbar.
 - **Dependabot:** Wöchentliche, gruppierte Updates für Composer, npm (App und Playwright unter `tests/e2e`), Docker (Produktion und Devcontainer) und GitHub Actions mit begrenzter Zahl offener PRs. Größere Stack-Upgrades bei Composer/npm der App werden bewusst geplant. Im Repository `TimUx/WehrPortal` sind Sicherheitsmeldungen und automatische Sicherheitsupdate-PRs zusätzlich aktiviert. Bei einer eigenen Repository-Kopie separat in GitHub aktivieren; die Konfigurationsdatei allein schaltet diesen Dienst nicht ein.

@@ -51,7 +51,7 @@ parameters:
 		-
 			message: '#^Access to an undefined property App\\Filament\\Pages\\OrganizationSettingsPage\:\:\$form\.$#'
 			identifier: property.notFound
-			count: 2
+			count: 1
 			path: app/Filament/Pages/OrganizationSettingsPage.php
 
 		-
@@ -173,24 +173,6 @@ parameters:
 			identifier: nullsafe.neverNull
 			count: 1
 			path: app/Filament/Resources/LogResource.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:sum\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model\)\: int\<0, max\>\)\|string\|null, Closure\(App\\Models\\MemberFunction\)\: int\<0, max\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Filament/Resources/MemberFunctionResource.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Filament/Resources/UserResource.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Filament/Resources/UserResource.php
 
 		-
 			message: '#^Call to an undefined method BackedEnum\:\:label\(\)\.$#'
@@ -449,30 +431,6 @@ parameters:
 			identifier: return.type
 			count: 1
 			path: app/Services/MemberRemoval.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Services/MemberStructureTransfer.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$sort_order\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Services/MemberStructureTransfer.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$users\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Services/MemberStructureTransfer.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:users\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Services/MemberStructureTransfer.php
 
 		-
 			message: '#^Using nullsafe property access "\?\-\>sort_order" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
@@ -1287,12 +1245,6 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,array\<int, mixed\>\>\:\:sortBy\(\) contains unresolvable type\.$#'
 			identifier: argument.unresolvableType
-			count: 1
-			path: modules/Einsatzbericht/src/Services/ReportService.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,array\<int, mixed\>\>\:\:sortBy\(\) expects array\<array\{string, string\}\|\(callable\(array\{mixed, mixed, float\}, array\{mixed, mixed, float\}\)\: mixed\)\|\(callable\(array\{mixed, mixed, float\}, int\)\: mixed\)\|string\>\|\(callable\(array\{mixed, mixed, float\}, int\)\: mixed\)\|string, 0 given\.$#'
-			identifier: argument.type
 			count: 1
 			path: modules/Einsatzbericht/src/Services/ReportService.php
 
@@ -4577,18 +4529,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: modules/Wasserkarte/src/Services/WaterService.php
-
-		-
-			rawMessage: 'Parameter #1 $callback of method Illuminate\Support\Collection<int,array<string, App\Models\User|float|Illuminate\Support\Carbon|int>>::sortBy() expects array<array{string, string}|(callable(array{user: App\Models\User, date: Illuminate\Support\Carbon, age: float|int, days: int}, array{user: App\Models\User, date: Illuminate\Support\Carbon, age: float|int, days: int}): mixed)|(callable(array{user: App\Models\User, date: Illuminate\Support\Carbon, age: float|int, days: int}, int): mixed)|string>|(callable(array{user: App\Models\User, date: Illuminate\Support\Carbon, age: float|int, days: int}, int): mixed)|string, array{array{''days'', ''asc''}, array{Closure(mixed, mixed): int<-1, 1>}} given.'
-			identifier: argument.type
-			count: 1
-			path: app/Services/Birthdays.php
-
-		-
-			rawMessage: 'Parameter #1 $callback of method Illuminate\Support\Collection<int,array<string, array<int<0, max>|string, array<int<0, max>|string, array<string, bool|Illuminate\Support\Carbon|string|null>|bool|Illuminate\Support\Carbon|string|null>|bool|string>|bool|Modules\Atemschutz\src\Models\Wearer|null>>::sortBy() expects array<array{string, string}|(callable(array{wearer: Modules\Atemschutz\src\Models\Wearer, ready: bool, soon: bool, reasons: list<string>, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, csa: array{ready: bool, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, reasons: list<string>, soon: bool}|null}, array{wearer: Modules\Atemschutz\src\Models\Wearer, ready: bool, soon: bool, reasons: list<string>, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, csa: array{ready: bool, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, reasons: list<string>, soon: bool}|null}): mixed)|(callable(array{wearer: Modules\Atemschutz\src\Models\Wearer, ready: bool, soon: bool, reasons: list<string>, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, csa: array{ready: bool, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, reasons: list<string>, soon: bool}|null}, int): mixed)|string>|(callable(array{wearer: Modules\Atemschutz\src\Models\Wearer, ready: bool, soon: bool, reasons: list<string>, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, csa: array{ready: bool, items: array<string, array{ok: bool, until: Illuminate\Support\Carbon|null, last: Illuminate\Support\Carbon|null, source: string|null}>, reasons: list<string>, soon: bool}|null}, int): mixed)|string, array{array{''ready'', ''desc''}, array{Closure(mixed): mixed, ''asc''}} given.'
-			identifier: argument.type
-			count: 1
-			path: modules/Atemschutz/src/Livewire/Board.php
 
 		-
 			rawMessage: 'Parameter #2 $startedAt of method Modules\Fahrtenbuch\src\Services\LogbookService::validateEnd() expects Illuminate\Support\Carbon, string given.'

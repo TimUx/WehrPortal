@@ -42,6 +42,12 @@ test('only Wehrführung with access and admins see the module', function () {
     $this->actingAs($this->member)->get('/uebungsdienste')->assertForbidden();
 });
 
+test('the planner opens before the first Dienst is planned', function () {
+    Service::query()->delete();
+
+    $this->actingAs($this->admin)->get('/uebungsdienste')->assertOk()->assertSee('2027');
+});
+
 test('the table shows date with weekday, start, place, and marks the next Dienst', function () {
     Livewire::actingAs($this->leader)->test(Planner::class)
         ->set('showPast', true)

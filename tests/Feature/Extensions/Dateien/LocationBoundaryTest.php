@@ -146,7 +146,7 @@ test('search shared favorites and recent discard targets after independent locat
         $this->collab->recent($this->member),
     ];
     foreach ($lists() as $rows) {
-        expect($rows->pluck('id')->all())->toEqualCanonicalizing(array_map(fn ($node) => $node->id, $this->nodes));
+        expect($rows->pluck('id')->all())->toEqualCanonicalizing(array_values(array_map(fn ($node) => $node->id, $this->nodes)));
     }
     DB::table('x_location_user')->where('user_id', $this->member->id)->where('location_id', $this->south->id)->delete();
     foreach ($lists() as $rows) {
