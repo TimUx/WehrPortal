@@ -42,7 +42,7 @@ class FinanceExport
             $amount = number_format($e->amount_cents / 100, 2, ',', '');
             $row = [$e->code(), $e->booked_on->format('d.m.Y'), Entry::KINDS[$e->kind], (string) $e->costCenter->code, $e->costCenter->name];
             if (FinanceService::locationsEnabled()) {
-                $row[] = $e->location->getAttribute('name') ?? 'ohne Standort';
+                $row[] = (string) ($e->location?->getAttribute('name') ?? 'ohne Standort');
             }
             $rows[] = array_merge($row, [
                 $e->title, (string) $e->vendor,
