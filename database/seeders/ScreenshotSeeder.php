@@ -183,11 +183,14 @@ class ScreenshotSeeder extends Seeder
         $service = app(InspectionService::class);
         $year = $service->openYear($this->admin, now('Europe/Berlin')->year);
         $results = ['H-001' => ['is_ok' => true, 'defects' => []], 'H-002' => ['is_ok' => false, 'defects' => ['cover_stuck']]];
+        // The date must lie in the year of the Jahreskontrolle, also on the first days of January
+        $today = now('Europe/Berlin');
+        $checkedAt = $today->copy()->subDays(2)->max($today->copy()->startOfYear())->toDateString();
         /** @var Inspection $inspection */
         foreach ($year->inspections()->get() as $inspection) {
             $result = $results[$inspection->snapshot['number'] ?? ''] ?? null;
             if ($result && $inspection->checked_at === null) {
-                $service->saveInspection($this->admin, $inspection, [...$result, 'checked_at' => now()->subDays(2)->toDateString()], $inspection->version);
+                $service->saveInspection($this->admin, $inspection, [...$result, 'checked_at' => $checkedAt], $inspection->version);
             }
         }
     }

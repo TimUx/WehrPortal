@@ -52,6 +52,13 @@ it('builds the example installation for the screenshots on a fresh database', fu
         ->and(Source::count())->toBe(3);
 });
 
+it('also works on New Year\'s Day', function () {
+    $this->travelTo(now('Europe/Berlin')->startOfYear()->setTime(12, 0));
+    $this->seed(ScreenshotSeeder::class);
+
+    expect(Hydrant::count())->toBe(3);
+});
+
 it('can run twice without duplicating data', function () {
     $this->seed(ScreenshotSeeder::class);
     $first = screenshotCounts();
