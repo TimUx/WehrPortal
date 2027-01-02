@@ -354,6 +354,18 @@ test('export: CSV for Excel and a ZIP of the Belege, named by Belegnummer; print
     $this->actingAs($this->member)->get('/finanzen/export/2027/buchungen.csv')->assertForbidden();
 });
 
+test('the export also works for a booking without a Standort', function () {
+    config(['locations.enabled' => true]);
+    $entry = expense($this->member, 2490);
+    $this->f->decide($this->chief, $entry, true);
+    Entry::whereKey($entry->id)->update(['location_id' => null]);
+
+    expect(app(FinanceExport::class)->csv(2027))->toContain(';Jugendfeuerwehr;"ohne Standort";');
+    $admin = User::factory()->admin()->create();
+    $this->actingAs($admin)->get('/finanzen/export/2027/buchungen.csv')->assertOk();
+    $this->actingAs($admin)->get('/finanzen/export/2027/belege.zip')->assertOk();
+});
+
 test('the start page tells reviewers, the Kassenwart and the Kamerad what waits', function () {
     $entry = expense($this->member);
     Livewire::actingAs($this->chief)->test(Home::class)->assertSee('1 Ausgabe zu genehmigen');
