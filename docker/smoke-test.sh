@@ -11,7 +11,18 @@ cd "$(dirname "$0")/.."
 export COMPOSE_PROJECT_NAME=wehrportal-smoke
 export APP_KEY="base64:$(head -c 32 /dev/urandom | base64)"
 export DB_PASSWORD=smoke ADMIN_EMAILS=admin@example.com MAIL_MAILER=log APP_URL=http://localhost:8080 APP_BIND=127.0.0.1
-compose=(docker compose --env-file /dev/null -f docker-compose.yml -f docker-compose.build.yml)
+# Deprecations go to the container log too (the app discards them by default), so the check at the end sees them
+override=$(mktemp --suffix=.yml)
+cat > "$override" <<'YAML'
+services:
+  app:
+    environment:
+      - LOG_DEPRECATIONS_CHANNEL=stderr
+  worker:
+    environment:
+      - LOG_DEPRECATIONS_CHANNEL=stderr
+YAML
+compose=(docker compose --env-file /dev/null -f docker-compose.yml -f docker-compose.build.yml -f "$override")
 jar=$(mktemp)
 body=$(mktemp)
 
@@ -20,8 +31,8 @@ finish() {
     if [ "$code" -ne 0 ]; then
         "${compose[@]}" logs --tail=80 app worker || true
     fi
-    rm -f "$jar" "$body"
     [ -n "${KEEP:-}" ] || "${compose[@]}" down --volumes --remove-orphans >/dev/null 2>&1 || true
+    rm -f "$jar" "$body" "$override"
     exit "$code"
 }
 trap finish EXIT
@@ -91,9 +102,9 @@ for route in json.load(sys.stdin):
 echo "$checked pages checked, $failed failed"
 [ "$checked" -gt 50 ] && [ "$failed" -eq 0 ]
 
-# The session survived, and nothing failed on the way
+# The session survived, and nothing failed on the way (Laravel logs a deprecation as a warning "... on line 12")
 expect 200 /
-if "${compose[@]}" logs app worker 2>&1 | grep -E 'production\.(ERROR|CRITICAL|EMERGENCY)|PHP (Fatal|Deprecated)|Deprecated:'; then
+if "${compose[@]}" logs app worker 2>&1 | grep -E 'production\.(ERROR|CRITICAL|EMERGENCY)|production\.WARNING: .* on line [0-9]+|PHP (Fatal|Deprecated)|Deprecated:'; then
     echo "FAIL errors in the log"
     exit 1
 fi

@@ -51,7 +51,7 @@ parameters:
 		-
 			message: '#^Access to an undefined property App\\Filament\\Pages\\OrganizationSettingsPage\:\:\$form\.$#'
 			identifier: property.notFound
-			count: 2
+			count: 1
 			path: app/Filament/Pages/OrganizationSettingsPage.php
 
 		-

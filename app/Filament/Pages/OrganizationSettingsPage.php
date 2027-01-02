@@ -56,12 +56,12 @@ class OrganizationSettingsPage extends Page implements HasForms
     {
         $org = app(OrganizationSettings::class);
 
-        $this->form->fill([
-            'org_name' => $org->name(),
-            'org_short_name' => $org->shortName(),
-            'org_salutation' => $org->salutation(),
-            'org_code_prefix' => $org->codePrefix(),
-        ]);
+        // Set directly: the fields are properties of the page, and fill() on a form without a state path
+        // also writes to a property without a name (deprecated in PHP)
+        $this->org_name = $org->name();
+        $this->org_short_name = $org->shortName();
+        $this->org_salutation = $org->salutation();
+        $this->org_code_prefix = $org->codePrefix();
 
         // The saved keys are never sent to the browser, only the model
         $this->servicesForm->fill(['openrouter_model' => app(ServiceSettings::class)->aiModel()]);
@@ -121,8 +121,7 @@ class OrganizationSettingsPage extends Page implements HasForms
                             ->nullable(),
                     ])
                     ->columnSpanFull(),
-            ])
-            ->statePath('');
+            ]);
     }
 
     public function save(): void
