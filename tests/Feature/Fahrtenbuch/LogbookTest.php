@@ -25,6 +25,9 @@ use Modules\Fahrzeugbuchung\src\Services\BookingService;
 use Modules\Fahrzeuge\src\Models\Profile;
 
 beforeEach(function () {
+    // Fixed day in mid-year: the Fahrtenbuch is kept per year, so trips "3 days ago" are missing in early January
+    // and "in 13 hours" is another year on New Year's Eve
+    $this->travelTo(Carbon::parse('2026-06-15 12:00', 'Europe/Berlin'));
     config(['locations.enabled' => true]);
     Module::whereIn('key', ['fahrtenbuch', 'fahrzeugbuchung', 'fahrzeuge', 'einsatzbericht'])->update(['is_active' => true]);
     Cache::forget('modules_active_keys');
@@ -167,8 +170,6 @@ test('export and statistics are for the Fahrtenbuchwart', function () {
 });
 
 test('open trips: reminder after hours, start page card, overview and the Fahrzeugverwaltung', function () {
-    // Fixed day: on New Year's Eve the 13 hours below would end in the next year, whose Fahrtenbuch has no trips yet
-    $this->travelTo(Carbon::parse('2026-06-15 08:00', 'Europe/Berlin'));
     $trip = $this->l->start($this->hanna, tripData());
     Livewire::actingAs($this->hanna)->test(Home::class)->assertSee('Du bist mit MTW unterwegs');
 
