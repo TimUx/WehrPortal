@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-WehrPortal (repo `TimUx/WehrPortal`): an independent web app for volunteer fire brigades: a core plus modules that each Wehr switches on (Laravel 12, Livewire 4, Filament 5 admin, Tailwind 4 + Alpine + FullCalendar 6 via Vite, Pest 3). Licensed under AGPL-3.0-only; original openwehr authorship and Git history are preserved (see README). No upstream sync or fork-only editing rules apply. This project starts fresh without predecessor installations or data: use WehrPortal identifiers, not legacy aliases or upgrade conversions. Keep required schema migrations and database protections. The UI, emails, validation messages and README are German; code, comments and commit messages are English. The docs (`docs/MODULE.md`, `docs/KERNFUNKTIONEN.md`, `docs/BETRIEB.md`, the permission matrix `docs/BERECHTIGUNGEN.md` – checked against `StandardRoleCatalog` by `tests/Feature/Docs/PermissionMatrixTest.php` – and the workflow diagrams `docs/ABLAEUFE.md`; README is only a short intro) document every user-facing behaviour in detail. Read them before changing booking or decision logic, and update it when behaviour changes.
+WehrPortal (repo `TimUx/WehrPortal`): an independent web app for volunteer fire brigades: a core plus modules that each Wehr switches on (Laravel 13, Livewire 4, Filament 5 admin, Tailwind 4 + Alpine + FullCalendar 6 via Vite, Pest 5). Licensed under AGPL-3.0-only; original openwehr authorship and Git history are preserved (see README). No upstream sync or fork-only editing rules apply. This project starts fresh without predecessor installations or data: use WehrPortal identifiers, not legacy aliases or upgrade conversions. Keep required schema migrations and database protections. The UI, emails, validation messages and README are German; code, comments and commit messages are English. The docs (`docs/MODULE.md`, `docs/KERNFUNKTIONEN.md`, `docs/BETRIEB.md`, the permission matrix `docs/BERECHTIGUNGEN.md` – checked against `StandardRoleCatalog` by `tests/Feature/Docs/PermissionMatrixTest.php` – and the workflow diagrams `docs/ABLAEUFE.md`; README is only a short intro) document every user-facing behaviour in detail. Read them before changing booking or decision logic, and update it when behaviour changes.
 
 ## Commands
 
@@ -18,6 +18,7 @@ composer test                  # config:clear + artisan test
 composer audit && npm audit --omit=dev           # known vulnerabilities, enforced in CI
 npm run build                  # production assets
 docker compose up --build      # full stack on :8080, mails go to storage/logs/laravel.log
+docker/smoke-test.sh           # build and start the image, log in and open every page (also in CI)
 ```
 
 **PostgreSQL is mandatory, including for tests.** SQLite and MySQL won't work. `phpunit.xml` expects `pgsql` at `127.0.0.1:5432` with db `wehrportal_test`, user `wehrportal`, password `secret`. Feature tests use `RefreshDatabase` (see `tests/Pest.php`). CI runs `pest --parallel` against Postgres 18.
@@ -28,7 +29,7 @@ Outside the dev container (an old Codespace without it), run tests in throwaway 
 
 ```bash
 docker run -d --name wehrportal-test-pg -e POSTGRES_DB=wehrportal_test -e POSTGRES_USER=wehrportal -e POSTGRES_PASSWORD=secret -p 5432:5432 postgres:18 -c max_locks_per_transaction=256
-docker run --rm --network host -v "$PWD":/app -w /app --user root -e SHOW_WELCOME_MESSAGE=false serversideup/php:8.5-cli \
+docker run --rm --network host -v "$PWD":/app -w /app --user root -e SHOW_WELCOME_MESSAGE=false serversideup/php:8.6-cli \
   sh -c "install-php-extensions gd intl >/dev/null 2>&1; ./vendor/bin/pest --parallel; chown -R '$(id -u):$(id -g)' storage bootstrap/cache"
 ```
 

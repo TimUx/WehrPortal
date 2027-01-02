@@ -61,7 +61,11 @@ test('only releases publish images and stable releases update latest', function 
     $ci = Yaml::parseFile(base_path('.github/workflows/deploy.yml'));
     $release = Yaml::parseFile(base_path('.github/workflows/release.yml'));
 
-    expect(array_keys($ci['jobs']))->toBe(['test', 'security'])
+    expect(array_keys($ci['jobs']))->toBe(['test', 'security', 'smoke'])
+        // The smoke test builds the image to start it, never to publish it
+        ->and($ci['permissions'])->toBe(['contents' => 'read'])
+        ->and($ci['jobs']['smoke'])->not->toHaveKey('permissions')
+        ->and(file_get_contents(base_path('docker/smoke-test.sh')))->not->toContain('docker push', 'docker login', '--push', 'compose push')
         ->and($release['on']['push']['tags'])->toContain('v[0-9]+.[0-9]+*')
         ->and($release['on']['release']['types'])->toBe(['published'])
         ->and($release['jobs']['checks'])->not->toHaveKey('if')

@@ -209,7 +209,7 @@ class Board extends Component
         $busy = TeamMember::whereNotNull('user_id')->whereHas('team', fn ($q) => $q->where('status', '!=', 'done')->whereHas('operation', fn ($o) => $o->whereNull('ended_at')))->pluck('user_id')->flip();
         $pool = $readiness->forWearers(Wearer::active()->with('user')->get())
             ->reject(fn ($s) => $busy->has($s['wearer']->user_id) || collect($this->draft)->contains('user_id', $s['wearer']->user_id))
-            ->sortBy([['ready', 'desc'], [fn ($s) => $s['wearer']->user->name, 'asc']])->values();
+            ->sort(fn (array $a, array $b) => $b['ready'] <=> $a['ready'] ?: strcmp($a['wearer']->user->name, $b['wearer']->user->name))->values();
 
         return view('atemschutz::livewire.board', [
             'teams' => $teams,

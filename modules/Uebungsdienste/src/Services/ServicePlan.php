@@ -189,7 +189,8 @@ class ServicePlan
     {
         $groupIds = $this->targetGroupIds($user);
 
-        return Service::query()->get(['date', 'group_ids'])
+        // toBase(): without any Dienst the years would stay an Eloquent collection, whose unique() expects models
+        return Service::query()->get(['date', 'group_ids'])->toBase()
             ->filter(fn (Service $service) => $user->is_admin || array_intersect($groupIds, array_map('intval', $service->group_ids ?? [])) !== [])
             ->map(fn (Service $service) => $service->date->year)->unique()->sort()->values();
     }
